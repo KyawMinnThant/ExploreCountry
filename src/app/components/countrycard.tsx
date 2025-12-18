@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import React from "react";
+import { motion } from "framer-motion";
 import { useCountryStore } from "../services/store/useCountryStore";
 
 interface CountryProps {
@@ -11,29 +12,33 @@ interface CountryProps {
   flag: string;
 }
 
+const cardVariants = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  hover: { scale: 1.03, y: -8, boxShadow: "0px 10px 20px rgba(0,0,0,0.15)" },
+};
+
 const CountryCard = ({ country }: { country: CountryProps }) => {
   const { mode } = useCountryStore();
+
   return (
     <>
       {mode === "dark" ? (
-        <Link href={`/countryDetail/${country?.name}`}>
-          <div
+        <Link href={`/countryDetail/${country?.name}`} passHref>
+          <motion.div
+            variants={cardVariants}
+            initial="initial"
+            animate="animate"
+            whileHover="hover"
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className="
-          bg-gray-900
-          text-white 
-          shadow-md 
-          rounded-2xl 
-          overflow-hidden 
-          cursor-pointer
-          transform 
-          transition 
-          duration-300 
-          ease-in-out
-          hover:shadow-lg 
-          hover:-translate-y-2 
-          hover:scale-[1.03]
-          will-change-transform
-        "
+              bg-gray-900
+              text-white 
+              rounded-2xl 
+              overflow-hidden 
+              cursor-pointer
+              will-change-transform
+            "
           >
             {/* Flag */}
             <div className="relative w-full h-44 bg-gray-950">
@@ -67,26 +72,23 @@ const CountryCard = ({ country }: { country: CountryProps }) => {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </Link>
       ) : (
-        <Link href={`/countryDetail/${country?.name}`}>
-          <div
+        <Link href={`/countryDetail/${country?.name}`} passHref>
+          <motion.div
+            variants={cardVariants}
+            initial="initial"
+            animate="animate"
+            whileHover="hover"
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className="
-          bg-white 
-          shadow-md 
-          rounded-2xl 
-          overflow-hidden 
-          cursor-pointer
-          transform 
-          transition 
-          duration-300 
-          ease-in-out
-          hover:shadow-lg 
-          hover:-translate-y-2 
-          hover:scale-[1.03]
-          will-change-transform
-        "
+              bg-white 
+              rounded-2xl 
+              overflow-hidden 
+              cursor-pointer
+              will-change-transform
+            "
           >
             {/* Flag */}
             <div className="relative w-full h-44 bg-gray-100">
@@ -120,7 +122,7 @@ const CountryCard = ({ country }: { country: CountryProps }) => {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </Link>
       )}
     </>

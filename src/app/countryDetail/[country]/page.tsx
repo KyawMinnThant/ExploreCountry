@@ -26,7 +26,7 @@ export default async function CountryDetail({
   return (
     <ClientWrapper>
       <BackBtn />
-      <div className=" ">
+      <div className=" h-full">
         <DetailCountry country={countryData} />
       </div>
     </ClientWrapper>

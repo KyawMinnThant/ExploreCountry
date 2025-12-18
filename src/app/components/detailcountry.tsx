@@ -1,11 +1,27 @@
 "use client";
 
 import React from "react";
+import { motion, Variants } from "framer-motion";
 import { useCountryStore } from "../services/store/useCountryStore";
 
 interface CountryDetailProps {
   country: any;
 }
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+};
+
+const imageVariants: Variants = {
+  hidden: { opacity: 0, x: -50 },
+  visible: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 80 } },
+};
+
+const textVariants: Variants = {
+  hidden: { opacity: 0, x: 50 },
+  visible: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 80 } },
+};
 
 const DetailCountry = ({ country }: CountryDetailProps) => {
   const { mode } = useCountryStore();
@@ -14,18 +30,26 @@ const DetailCountry = ({ country }: CountryDetailProps) => {
   return (
     <>
       {mode === "dark" ? (
-        <div className="w-full min-h-screen bg-gray-950 px-10 py-16 flex items-center flex-col lg:flex-row gap-16">
+        <motion.div
+          className="w-full min-h-screen bg-gray-950 px-10 py-16 flex items-center flex-col lg:flex-row gap-16"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {/* LEFT: Flag */}
-          <div className="w-full lg:w-1/2">
+          <motion.div className="w-full lg:w-1/2" variants={imageVariants}>
             <img
               src={country.flag}
               alt={country.name}
               className="w-full h-auto rounded-xl shadow-lg"
             />
-          </div>
+          </motion.div>
 
           {/* RIGHT: Details */}
-          <div className="w-full lg:w-1/2 flex flex-col justify-center gap-6">
+          <motion.div
+            className="w-full lg:w-1/2 flex flex-col justify-center gap-6"
+            variants={textVariants}
+          >
             <h1 className="text-4xl font-bold mb-4">{country.name}</h1>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-lg">
@@ -37,34 +61,32 @@ const DetailCountry = ({ country }: CountryDetailProps) => {
               <p>
                 <span className="font-semibold">Region:</span> {country.region}
               </p>
-              {country.subregion ? (
+              {country.subregion && (
                 <p>
                   <span className="font-semibold">Sub Region:</span>{" "}
                   {country.subregion}
                 </p>
-              ) : null}
-              {country.capital ? (
+              )}
+              {country.capital && (
                 <p>
                   <span className="font-semibold">Capital:</span>{" "}
                   {country.capital}
                 </p>
-              ) : null}
+              )}
 
-              {country.currencies ? (
+              {country.currencies && (
                 <p>
                   <span className="font-semibold">Currencies:</span>{" "}
-                  {country?.currencies[0]?.name}
+                  {country?.currencies[0]?.name}{" "}
                   <span className="font-semibold">
                     ({country?.currencies[0]?.symbol})
                   </span>{" "}
                 </p>
-              ) : null}
+              )}
 
               <p>
                 <span className="font-semibold">Languages:</span>{" "}
-                {country.languages.map((lan: any, i: number) => {
-                  return lan.name + " ";
-                })}
+                {country.languages.map((lan: any) => lan.name).join(", ")}
               </p>
             </div>
 
@@ -86,21 +108,29 @@ const DetailCountry = ({ country }: CountryDetailProps) => {
                 </div>
               </div>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       ) : (
-        <div className="w-full min-h-screen px-10 py-16 flex items-center flex-col lg:flex-row gap-16">
+        <motion.div
+          className="w-full min-h-screen px-10 py-16 flex items-center flex-col lg:flex-row gap-16"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {/* LEFT: Flag */}
-          <div className="w-full lg:w-1/2">
+          <motion.div className="w-full lg:w-1/2" variants={imageVariants}>
             <img
               src={country.flag}
               alt={country.name}
               className="w-full h-auto rounded-xl shadow-lg"
             />
-          </div>
+          </motion.div>
 
           {/* RIGHT: Details */}
-          <div className="w-full lg:w-1/2 flex flex-col justify-center gap-6">
+          <motion.div
+            className="w-full lg:w-1/2 flex flex-col justify-center gap-6"
+            variants={textVariants}
+          >
             <h1 className="text-4xl font-bold mb-4">{country.name}</h1>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-lg">
@@ -112,34 +142,32 @@ const DetailCountry = ({ country }: CountryDetailProps) => {
               <p>
                 <span className="font-semibold">Region:</span> {country.region}
               </p>
-              {country.subregion ? (
+              {country.subregion && (
                 <p>
                   <span className="font-semibold">Sub Region:</span>{" "}
                   {country.subregion}
                 </p>
-              ) : null}
-              {country.capital ? (
+              )}
+              {country.capital && (
                 <p>
                   <span className="font-semibold">Capital:</span>{" "}
                   {country.capital}
                 </p>
-              ) : null}
+              )}
 
-              {country.currencies ? (
+              {country.currencies && (
                 <p>
                   <span className="font-semibold">Currencies:</span>{" "}
-                  {country?.currencies[0]?.name}
+                  {country?.currencies[0]?.name}{" "}
                   <span className="font-semibold">
                     ({country?.currencies[0]?.symbol})
                   </span>{" "}
                 </p>
-              ) : null}
+              )}
 
               <p>
                 <span className="font-semibold">Languages:</span>{" "}
-                {country.languages.map((lan: any, i: number) => {
-                  return lan.name + " ";
-                })}
+                {country.languages.map((lan: any) => lan.name).join(", ")}
               </p>
             </div>
 
@@ -161,8 +189,8 @@ const DetailCountry = ({ country }: CountryDetailProps) => {
                 </div>
               </div>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
     </>
   );
